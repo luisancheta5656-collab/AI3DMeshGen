@@ -1,0 +1,46 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# ── HuggingFace model weights (multi-GB — never commit these) ─────────────────
+# Download automatically on first run via HuggingFace Hub
+Backend/TripoSG/triposg/models/weights/
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# ── Temp mesh outputs (generated at runtime) ──────────────────────────────────
+ai3dmesh_outputs/
+ai3dmesh_exports/
+
+# ── .NET / C# build outputs ────────────────────────────────────────────────────
+Frontend/**/bin/
+Frontend/**/obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+
+# ── OS junk ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs and temp files ───────────────────────────────────────────────────────
+*.log
+*.tmp
+*.temp

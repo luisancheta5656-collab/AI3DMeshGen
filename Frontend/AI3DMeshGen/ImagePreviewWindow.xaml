@@ -1,0 +1,123 @@
+<Window x:Class="AI3DMeshGen.ImagePreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Image Preview"
+        Width="820" Height="620"
+        MinWidth="420" MinHeight="340"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterOwner">
+
+    <Border BorderBrush="{StaticResource AccentCyanBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <!-- ── Title bar ── -->
+            <Grid Grid.Row="0" Background="#060A12"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="14,0">
+                    <TextBlock Text="✦" Foreground="{StaticResource AccentCyanBrush}"
+                               FontSize="9" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <TextBlock Text="IMAGE PREVIEW"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+                    <Rectangle Width="1" Height="12"
+                               Fill="{StaticResource BorderBrush}"
+                               Margin="12,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FileNameLabel"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               FontSize="10" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Close button -->
+                <Button Grid.Column="1"
+                        x:Name="CloseBtn"
+                        Content="✕"
+                        Click="CloseButton_Click"
+                        Width="38" Height="38"
+                        FontSize="11"
+                        Background="Transparent"
+                        Foreground="{StaticResource TextMutedBrush}"
+                        BorderThickness="0"
+                        Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background"   Value="Transparent"/>
+                            <Setter Property="Foreground"   Value="{StaticResource TextMutedBrush}"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Root"
+                                                Background="{TemplateBinding Background}">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Root" Property="Background" Value="#AA220010"/>
+                                                <Setter Property="Foreground" Value="#FF4455"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="Root" Property="Background" Value="#CC330015"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+
+            <!-- Title bar bottom divider -->
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource BorderBrush}"/>
+
+            <!-- ── Image area ── -->
+            <Border Grid.Row="1" Background="#060A12">
+                <Image x:Name="PreviewImage"
+                       Stretch="Uniform"
+                       Margin="16"/>
+            </Border>
+
+            <!-- ── Status bar ── -->
+            <Grid Grid.Row="2" Background="{StaticResource StatusBarBrush}">
+                <Rectangle Height="1" VerticalAlignment="Top"
+                           Fill="{StaticResource BorderBrush}"/>
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="14,0">
+                    <TextBlock x:Name="DimensionsLabel"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text=" · " Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontFamily="Consolas"/>
+                    <TextBlock x:Name="FormatLabel"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text=" · " Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontFamily="Consolas"/>
+                    <TextBlock x:Name="FileSizeLabel"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontFamily="Consolas"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
